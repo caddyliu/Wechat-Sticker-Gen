@@ -195,8 +195,23 @@ async def batch_generate(
             
             item_custom_suffix = item.get("custom_suffix") or kwargs.get("custom_suffix", "")
             
+            # 优先使用大模型生成的完整 prompt
+            item_full_prompt = item.get("full_prompt")
+            
             # 构建完整 Prompt
-            if character_dna:
+            if item_full_prompt:
+                # 模式1：直接使用大模型生成的详细 prompt
+                # 同时传入 character_dna 以锁定一致性
+                full_prompt = build_full_prompt(
+                    action_prompt=action_prompt,
+                    character_dna=character_dna,  # 注入 DNA 锁定一致性
+                    background_style=item_bg_style,
+                    text_overlay=text_overlay,
+                    reference_mode=reference_mode,
+                    full_prompt=item_full_prompt  # 直接传入完整 prompt
+                )
+            elif character_dna:
+                # 模式2：使用模板组装
                 if item_type == "banner":
                     full_prompt = build_banner_prompt(
                         character_dna=character_dna, scene_description=action_prompt,
@@ -337,6 +352,7 @@ def main():
     parser.add_argument("--max-concurrent", "-m", type=int, default=1, help="最大并发数")
     parser.add_argument("--skip-existing", "-s", action="store_true", default=True, help="跳过已存在文件")
     parser.add_argument("--force", "-f", action="store_true", help="强制重新生成")
+    parser.add_argument("--generate-assets", action="store_true", help="自动生成宣传素材(Banner/Cover/Icon)")
     
     # 尺寸参数
     parser.add_argument("--resize", type=int, help="输出尺寸")
@@ -433,11 +449,40 @@ def main():
             output_dir = config_output_dir
         
         print(f"📁 输出目录: {output_dir}")
-        print(f"📋 共 {len(prompts)} 个任务")
         
         character_dna = config.get("character_dna")
         background_style = config.get("background_style", "sticker")
         reference_mode = config.get("reference_mode", "strict")
+        
+        # 自动追加素材生成任务
+        if args.generate_assets:
+            if character_dna:
+                print("✨ 自动追加宣传素材生成任务 (Banner, Cover, Icon)")
+                asset_prompts = [
+                    {
+                        "name": "banner", 
+                        "image_type": "banner", 
+                        "filename": os.path.join(output_dir, "banner.png"), 
+                        "background_style": background_style
+                    },
+                    {
+                        "name": "cover", 
+                        "image_type": "cover", 
+                        "filename": os.path.join(output_dir, "cover.png"),
+                        "action": "signature cheerful pose, waving hello"
+                    },
+                    {
+                        "name": "icon", 
+                        "image_type": "icon", 
+                        "filename": os.path.join(output_dir, "icon.png"),
+                        "action": "happy smiling face close-up" 
+                    }
+                ]
+                prompts.extend(asset_prompts)
+            else:
+                print("⚠️  无法生成素材：配置文件中缺失 Character DNA")
+
+        print(f"📋 共 {len(prompts)} 个任务")
         
         if character_dna:
             print(f"\n🎭 已加载角色 DNA: {character_dna.get('role_name', '未命名')}")

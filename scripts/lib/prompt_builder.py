@@ -60,22 +60,30 @@ def build_character_dna_prompt(character_dna: Dict) -> str:
         if visual_parts:
             parts.append(", ".join(visual_parts))
     
-    # 性格设定
+    # 性格设定 - 丰富的性格描写
     personality = character_dna.get("personality", {})
     if personality:
         personality_parts = []
         if personality.get("core_personality"):
-            personality_parts.append(f"{personality['core_personality']} personality")
+            personality_parts.append(f"deeply {personality['core_personality']} personality that shines through every expression")
         if personality.get("traits"):
-            personality_parts.append(personality["traits"])
+            personality_parts.append(f"characterized by {personality['traits']}")
+        if personality.get("quirks"):
+            personality_parts.append(f"with unique quirks: {personality['quirks']}")
+        if personality.get("emotional_range"):
+            personality_parts.append(f"emotional range: {personality['emotional_range']}")
+        if personality.get("signature_gestures"):
+            personality_parts.append(f"signature gestures: {personality['signature_gestures']}")
         if personality.get("expression_style"):
             expr_style = personality["expression_style"]
             if expr_style == "exaggerated" or expr_style == "夸张型":
-                personality_parts.append("with exaggerated expressive emotions")
+                personality_parts.append("with highly exaggerated expressive emotions, big bold reactions, cartoonish emotional displays")
             elif expr_style == "subtle" or expr_style == "含蓄型":
-                personality_parts.append("with subtle gentle expressions")
+                personality_parts.append("with subtle gentle expressions, nuanced emotional cues, soft and delicate reactions")
             elif expr_style == "dramatic" or expr_style == "戏剧型":
-                personality_parts.append("with dramatic theatrical expressions")
+                personality_parts.append("with dramatic theatrical expressions, stage-worthy emotional performances, grand gestures")
+            elif expr_style == "playful" or expr_style == "俏皮型":
+                personality_parts.append("with playful mischievous expressions, cheeky grins, fun-loving energy")
         if personality_parts:
             parts.append(", ".join(personality_parts))
     
@@ -99,10 +107,16 @@ def build_full_prompt(
     background_style: str = "sticker",
     text_overlay: Optional[str] = None,
     reference_mode: str = "strict",
-    additional_constraints: Optional[List[str]] = None
+    additional_constraints: Optional[List[str]] = None,
+    full_prompt: Optional[str] = None
 ) -> str:
     """
     构建完整的生成 Prompt，整合角色 DNA、动作描述、背景风格等
+    
+    工作模式：
+    1. 如果提供了 full_prompt（大模型生成的详细 prompt），则直接使用
+       仅自动追加贴纸风格的强制约束（白背景+单人）
+    2. 否则走原有的模板组装逻辑
     
     Args:
         action_prompt: 表情动作描述（如 "waving hello happily"）
@@ -111,10 +125,43 @@ def build_full_prompt(
         text_overlay: 配文（如 "你好"）
         reference_mode: 参考图使用模式 ("strict" 严格还原, "inspired" 灵感衍生)
         additional_constraints: 额外约束条件列表
+        full_prompt: 大模型生成的完整 prompt（优先使用）
     
     Returns:
         完整的生成 Prompt
     """
+    
+    # ========== 模式1：直接使用大模型生成的完整 prompt ==========
+    if full_prompt:
+        prompt_parts = []
+        
+        # 如果同时提供了 character_dna，则注入角色描述以锁定一致性
+        if character_dna:
+            dna_prompt = build_character_dna_prompt(character_dna)
+            if dna_prompt:
+                prompt_parts.append(dna_prompt)
+                prompt_parts.append("")  # 空行分隔
+        
+        # 添加大模型生成的详细描述
+        prompt_parts.append(full_prompt)
+        
+        # 贴纸风格仍需追加强制约束
+        if background_style == "sticker":
+            prompt_parts.append(
+                "\n[CRITICAL STICKER CONSTRAINTS]: "
+                "ONLY ONE SINGLE CHARACTER in the image - no other people, no crowd, no additional figures, "
+                "PURE WHITE BACKGROUND (#FFFFFF) with no patterns or gradients, "
+                "character should be completely isolated as a standalone sticker design, "
+                "with clean white contour border for die-cut sticker look"
+            )
+        
+        # 配文（如果 full_prompt 中没有包含）
+        if text_overlay and text_overlay not in full_prompt:
+            prompt_parts.append(f"\nwith bold cute rounded Chinese text '{text_overlay}' at the bottom")
+        
+        return "\n".join(prompt_parts)
+    
+    # ========== 模式2：原有的模板组装逻辑 ==========
     prompt_parts = []
     
     # 1. 角色 DNA 描述
@@ -147,6 +194,13 @@ def build_full_prompt(
     # 只有贴纸风格 (sticker) 才添加白色边框描述
     if background_style == "sticker":
         prompt_parts.append(f"\n[STYLE]: High quality sticker illustration style, {bg_suffix}")
+        # 贴纸风格的严格约束 - 单人 + 纯白背景
+        prompt_parts.append(
+            "\n[CRITICAL STICKER CONSTRAINTS]: "
+            "ONLY ONE SINGLE CHARACTER in the image - no other people, no crowd, no additional figures, "
+            "PURE WHITE BACKGROUND (#FFFFFF) with no patterns or gradients, "
+            "character should be completely isolated as a standalone sticker design"
+        )
     else:
         # 非贴纸风格：移除白色边框相关描述
         prompt_parts.append(f"\n[STYLE]: High quality illustration style, {bg_suffix}")
@@ -156,7 +210,8 @@ def build_full_prompt(
         prompt_parts.append(
             "consistent bold clean rounded outlines, "
             "soft pastel color palette, "
-            "cute and appealing design"
+            "cute and appealing design, "
+            "perfect for die-cut sticker production"
         )
     else:
         # 非贴纸风格：不强调边框

@@ -69,7 +69,12 @@ async def generate_image_doubao(
     # 根据图片类型自动选择宽高比
     if image_type == "banner":
         target_ratio = "15:8"
-    elif image_type in ["cover", "icon", "sticker"]:
+    elif image_type in ["cover", "icon"]:
+        target_ratio = "1:1"
+    elif image_type == "sticker" and aspect_ratio != "1:1":
+        # 如果是 sticker 但指定了特殊比例，遵从指定比例
+        target_ratio = aspect_ratio
+    elif image_type == "sticker":
         target_ratio = "1:1"
     else:
         target_ratio = aspect_ratio

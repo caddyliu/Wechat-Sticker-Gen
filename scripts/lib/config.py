@@ -57,7 +57,7 @@ SUPPORTED_APIS = {
 
 SCRIPT_DIR = Path(__file__).parent.resolve()
 PROJECT_ROOT = SCRIPT_DIR.parent.parent.parent.parent  # lib -> scripts -> skill -> project root
-WORKSPACE_DIR = PROJECT_ROOT / "sticker_workspace"
+WORKSPACE_DIR = PROJECT_ROOT
 REFERENCE_DIR = WORKSPACE_DIR / "reference"
 BASE_OUTPUT_DIR = WORKSPACE_DIR / "output"
 
@@ -79,7 +79,7 @@ WECHAT_ICON_SIZE = 50
 
 # 背景风格 Prompt Suffix 模板
 BACKGROUND_STYLE_SUFFIX = {
-    "sticker": "pure white background, with a white contour border for stickers, vector style, 2d, flat, die-cut sticker look",
+    "sticker": "STRICTLY PURE WHITE BACKGROUND (#FFFFFF), SINGLE CHARACTER ONLY - absolutely no other people or figures in the scene, with a clean white contour border for die-cut sticker look, vector style, 2d, flat, isolated character design",
     "rich": "detailed background scene matching the activity, soft pastel colors, cute atmosphere, full illustration",
     "simple": "simple solid background, clean look, minimalist",
     "simple_pink": "simple solid light pink background, clean look, minimalist",

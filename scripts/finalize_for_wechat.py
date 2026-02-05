@@ -10,7 +10,10 @@
     2. 预览和调整完成后，使用此脚本批量转换为微信规范尺寸
 
 使用方法:
-    # 将整个输出目录转换为微信规范尺寸，并自动去除白色背景
+    # 将整个输出目录转换为微信规范尺寸 (Rich 风格，保留背景)
+    python finalize_for_wechat.py --input-dir ./output --output-dir ./output_final
+
+    # 自动去除白色背景 (Sticker 风格专用)
     python finalize_for_wechat.py --input-dir ./output --output-dir ./output_final --remove-bg
 
     # 如果去背效果不好（漏色），可以调低容差（默认 10）
@@ -257,8 +260,34 @@ def process_image(
         Path(output_path).parent.mkdir(parents=True, exist_ok=True)
         
         # 保存为 PNG
+        # 先尝试普通保存
         img_final.save(output_path, format="PNG", optimize=True)
         
+        # 3️⃣ 检查文件大小并压缩 (微信限制: sticker < 500KB)
+        file_size = os.path.getsize(output_path)
+        compressed = False
+        
+        if image_type == "sticker" and file_size > 500 * 1024:
+            print(f"⚠️  文件过大 ({file_size/1024:.1f}KB > 500KB)，尝试压缩...")
+            
+            # 方法1: 降低颜色深度 (Quantize) 到 256 色
+            img_quant = img_final.quantize(colors=256, method=2, kmeans=1, dither=1)
+            img_quant.save(output_path, format="PNG", optimize=True)
+            
+            new_size = os.path.getsize(output_path)
+            compressed = True
+            
+            if new_size > 500 * 1024:
+                # 方法2: 进一步减少颜色到 128 色
+                 img_quant = img_final.quantize(colors=128, method=2, kmeans=1, dither=1)
+                 img_quant.save(output_path, format="PNG", optimize=True)
+                 new_size = os.path.getsize(output_path)
+            
+            if new_size > 500 * 1024:
+                print(f"❌ 压缩后仍超标: {new_size/1024:.1f}KB")
+            else:
+                print(f"✅ 压缩成功: {file_size/1024:.1f}KB → {new_size/1024:.1f}KB")
+                
         return {
             "success": True,
             "input": input_path,
@@ -266,7 +295,8 @@ def process_image(
             "original_size": f"{original_size[0]}x{original_size[1]}",
             "final_size": f"{target_size[0]}x{target_size[1]}",
             "type": image_type,
-            "bg_removed": remove_bg and image_type != "banner"
+            "bg_removed": remove_bg and image_type != "banner",
+            "compressed": compressed
         }
         
     except Exception as e:
@@ -411,13 +441,18 @@ def main():
     parser.add_argument("--no-auto-detect", action="store_true",
                         help="禁用自动检测，全部按 sticker 处理")
     
+    # 配置文件
+    parser.add_argument("--config", "-c", type=str, help="表情包配置文件路径 (stickers.json)，用于智能决定去背策略")
+
     # 新增: 去除背景选项
-    parser.add_argument("--remove-bg", "-bg", action="store_true", default=False,
-                        help="尝试自动去除图片中的白色背景 (适用于 sticker, cover, icon)")
+    parser.add_argument("--remove-bg", "-bg", action="store_true", default=None,
+                        help="强制开启自动去除白色背景")
+    parser.add_argument("--no-remove-bg", action="store_true", default=None,
+                        help="强制关闭自动去除白色背景")
     parser.add_argument("--tolerance", type=int, default=10,
-                        help="去背景颜色容差 (0-255)，默认 10。越小越精确，越大越容易去除不纯的白")
+                        help="去背景颜色容差 (0-255)，默认 10")
     parser.add_argument("--bg-mode", choices=["connected", "global", "smart"], default="smart",
-                        help="去背景模式：smart (默认，平衡模式)；connected (仅边缘连通)；global (全局，误伤率高)")
+                        help="去背景模式")
     
     # 其他选项
     parser.add_argument("--show-specs", action="store_true",
@@ -430,6 +465,40 @@ def main():
         print_specs()
         return
     
+    # 智能决定去背策略
+    import json
+    remove_bg = False # 默认值
+    
+    # 策略优先级：1. 命令行强制参数  2. 配置文件智能判断  3. 默认值(False)
+    
+    if args.config and os.path.exists(args.config):
+        try:
+            with open(args.config, 'r', encoding='utf-8') as f:
+                config = json.load(f)
+                bg_style = config.get("background_style", "sticker")
+                
+                if bg_style == "rich":
+                    # 丰富背景，默认不去背
+                    print(f"📖 读取配置: background_style='{bg_style}' → 🚫 默认不去除背景")
+                    remove_bg = False
+                elif bg_style == "sticker":
+                    # 贴纸风格，默认去背
+                    print(f"📖 读取配置: background_style='{bg_style}' → ✨ 默认开启去背")
+                    remove_bg = True
+                else:
+                    print(f"📖 读取配置: background_style='{bg_style}' → 默认不去背")
+                    remove_bg = False
+        except Exception as e:
+            print(f"⚠️ 读取配置文件失败: {e}")
+            
+    # 命令行参数覆盖
+    if args.remove_bg is not None:
+        remove_bg = True
+        print("⚙️  命令行强制: 开启去背")
+    elif args.no_remove_bg: # 如果有这个参数
+        remove_bg = False
+        print("⚙️  命令行强制: 关闭去背")
+        
     # 自动检测设置
     auto_detect = args.auto_detect and not args.no_auto_detect
     
@@ -445,10 +514,10 @@ def main():
         print_specs()
         print(f"🔄 转换中: {args.input} → {args.output}")
         print(f"   类型: {WECHAT_SPECS[img_type]['desc']} ({WECHAT_SPECS[img_type]['size'][0]}x{WECHAT_SPECS[img_type]['size'][1]})")
-        if args.remove_bg:
+        if remove_bg:
             print(f"   ✨ 已启用自动去背 (模式: {args.bg_mode}, 容差: {args.tolerance})")
         
-        result = process_image(args.input, args.output, img_type, args.remove_bg, args.tolerance, args.bg_mode)
+        result = process_image(args.input, args.output, img_type, remove_bg, args.tolerance, args.bg_mode)
         
         if result["success"]:
             info = f"✅ 完成: {result['original_size']} → {result['final_size']}"
@@ -472,7 +541,7 @@ def main():
             args.output_dir, 
             image_type=args.type,
             auto_detect=auto_detect,
-            remove_bg=args.remove_bg,
+            remove_bg=remove_bg,
             tolerance=args.tolerance,
             bg_mode=args.bg_mode
         )

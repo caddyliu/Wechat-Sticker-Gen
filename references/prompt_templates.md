@@ -24,9 +24,12 @@
     "color_palette": "配色方案"
   },
   "personality": {
-    "core_personality": "核心性格词",
-    "traits": "行为习惯",
-    "expression_style": "exaggerated | subtle | dramatic"
+    "core_personality": "核心性格词 (如: 兴高采烈/温柔善良/调皮可爱)",
+    "traits": "行为习惯 (如: 爱拉着人说话/喜欢点头赞同)",
+    "quirks": "独特小癖好 (如: 吃东西时会摇头晃脑)",
+    "emotional_range": "情绪幅度 (如: 敏感细腌/大大咧咧)",
+    "signature_gestures": "标志性手势 (如: 比心/匠嘴)",
+    "expression_style": "exaggerated(夸张) | subtle(含蓄) | dramatic(戏剧) | playful(促皮)"
   },
   "style_positioning": {
     "art_style": "画风定位",
@@ -37,11 +40,13 @@
 
 ## 3. 背景风格
 
-| 风格 | Prompt Suffix | 白色边框 |
+| 风格 | Prompt Suffix | 特殊约束 |
 |------|--------------|---------|
-| **贴纸风** (sticker) | `pure white background, white contour border, vector style` | ✅ 添加 |
-| **丰富背景** (rich) | `detailed background scene, soft pastel colors` | ❌ 不加 |
-| **简单背景** (simple) | `simple solid [COLOR] background, minimalist` | ❌ 不加 |
+| **贴纸风** (sticker) | `STRICTLY PURE WHITE BACKGROUND, SINGLE CHARACTER ONLY` | ✅ 纯白背景 + 单人 |
+| **丰富背景** (rich) | `detailed background scene, soft pastel colors` | 无限制 |
+| **简单背景** (simple) | `simple solid [COLOR] background, minimalist` | 无限制 |
+
+> ⚠️ **贴纸风格重要约束**：选择贴纸风时，系统会自动注入 `ONLY ONE SINGLE CHARACTER` 和 `PURE WHITE BACKGROUND (#FFFFFF)` 约束，禁止多人画面。
 
 ## 4. 一致性锁定关键词
 
@@ -51,7 +56,18 @@
 - `CONSISTENT ART STYLE across all stickers`
 - `MATCHING COLOR PALETTE for visual unity`
 
-## 5. 宣传素材要点
+## 5. 文字生成模板
+ 
+若需要生成文字，请在 Prompt 末尾添加以下描述：
+ 
+- **基础模板**：`with bold cute [ROUND/HANDWRITTEN] Chinese text '[TEXT]' at the bottom`
+- **示例**：`with bold cute rounded Chinese text '早安' at the bottom`
+- **样式变体**：
+  - `bubble text` (气泡文字)
+  - `sticker label style` (贴纸标签风格)
+  - `handwritten calligraphy` (手写书法风格)
+ 
+## 6. 宣传素材要点
 
 ### Banner (横幅)
 - 宽高比：`16:9` 或 `15:8`
