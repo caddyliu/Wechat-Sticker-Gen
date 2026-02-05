@@ -44,7 +44,7 @@
 
 | 阶段 | 谁来做 | 做什么 |
 |------|--------|--------|
-| **0. API 配置** | 用户 | 选择 Gemini 或 即梦 AI，配置一次即可 |
+| **0. API 配置** | 用户 | 选择 Gemini / 即梦 / 豆包，配置一次即可 |
 | **1. 需求输入** | 用户 | 提供参考图、选择风格、确定数量 |
 | **2. 角色设计** | 🤖 AI | 自动分析参考图，生成完整 Character DNA |
 | **3. 方案确认** | 用户 | 确认 AI 设计的角色方案 |
@@ -171,10 +171,11 @@ python3 finalize_for_wechat.py \
 
 ## 🔧 支持的 AI 服务
 
-| API | 提供商 | 获取方式 |
-|-----|--------|----------|
-| **Gemini** | Google | [Google AI Studio](https://aistudio.google.com/app/apikey) |
-| **即梦 AI** | 火山引擎 | [火山引擎控制台](https://console.volcengine.com/iam/keymanage/) |
+| API | 提供商 | 特点 | 获取方式 |
+|-----|--------|------|----------|
+| **Gemini** | Google | 多模态理解强 | [Google AI Studio](https://aistudio.google.com/app/apikey) |
+| **即梦 AI** | 火山引擎 | 国内访问稳定 | [火山引擎控制台](https://console.volcengine.com/iam/keymanage/) |
+| **豆包 Seedream** 🆕 | 字节跳动 | 高分辨率、垫图功能 | [火山方舟控制台](https://console.volcengine.com/ark) |
 
 ---
 
@@ -182,15 +183,28 @@ python3 finalize_for_wechat.py \
 
 ```
 Wechat-Sticker-Gen/
-├── SKILL.md                 # AI 技能定义（工作流 + 话术）
-├── scripts/                 # 执行脚本
-│   ├── universal_sticker_generator.py  # 通用生成器
-│   └── finalize_for_wechat.py          # 规范转换
-├── references/              # AI 参考文档
-│   ├── prompt_templates.md  # Character DNA 模板
-│   ├── workflow_guide.md    # 执行指南
-│   └── platform_specs.md    # 微信规范
-└── examples/                # 示例作品
+├── SKILL.md                    # 核心工作流定义
+├── README.md                   # 本文件
+├── RELEASE_NOTES.md            # 版本说明
+├── scripts/
+│   ├── universal_sticker_generator.py  # 主入口
+│   ├── lib/                            # 模块化库
+│   │   ├── config.py                   # 配置管理
+│   │   ├── prompt_builder.py           # Prompt 构建
+│   │   ├── api_gemini.py               # Gemini API
+│   │   ├── api_jimeng.py               # 即梦 API
+│   │   ├── api_doubao.py               # 豆包 API
+│   │   └── image_utils.py              # 图片工具
+│   └── finalize_for_wechat.py          # 微信规范转换
+├── references/
+│   ├── platform_specs.md               # 微信平台规范
+│   ├── prompt_templates.md             # Prompt 模板
+│   └── workflow_guide.md               # 执行指南
+├── examples/
+│   ├── stickers_example.json           # 配置示例
+│   └── emotion_themes.md               # 表情主题参考
+└── assets/
+
 ```
 
 ---
