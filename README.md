@@ -1,52 +1,59 @@
 # 🎨 Wechat-Sticker-Gen
 
-专业的微信表情包制作工具，通过 AI 图片生成服务，帮助您从需求捕获到最终批量生成全套符合微信规范的表情包。
+**专业的微信表情包制作 AI 技能** —— 通过八阶段标准工作流，从需求捕获到批量生成，一站式产出符合微信规范的完整表情包套装。
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+## ✨ 核心特性
+
+| 特性 | 说明 |
+|------|------|
+| 🤖 **多 API 支持** | Google Gemini / 即梦 AI (火山引擎) |
+| 🎯 **Character DNA** | 角色基因系统，确保批量生成形象一致 |
+| 🖼️ **三种背景风格** | 经典贴纸风 / 丰富场景风 / 纯色背景风 |
+| 📦 **一键批量生成** | 支持 16/24 张标准套装 + Banner/Cover/Icon |
+| ✅ **微信规范适配** | 自动转换为 240×240 / 750×400 / 50×50 尺寸 |
+
 ---
 
-## ✨ 特性
+## 📅 八阶段标准工作流
 
-- 🤖 **多 API 支持** - 支持 Google Gemini、即梦 AI (火山引擎) 等主流 AI 图片生成服务
-- 🎯 **Character DNA 系统** - 确保批量生成角色形象高度一致
-- 📦 **一键批量生成** - 支持 16/24 张标准微信表情包批量产出
-- 🖼️ **自动标准化** - 自动生成符合微信规范的 240x240/750x400/50x50 尺寸
-- 🎨 **丰富背景风格** - 经典贴纸风、丰富场景风、纯色背景风可选
-- 📋 **八阶段工作流** - 从需求到交付的标准化流程
+```
+第0阶段 → 第1阶段 → 第2阶段 → 第3阶段 → 第4阶段 → 第5阶段 → 第6阶段 → 第7阶段
+   ↓         ↓         ↓         ↓         ↓         ↓         ↓         ↓
+ API配置   需求捕获   方案设计   确认方案   预览迭代   批量生成   宣传素材   标准化交付
+```
+
+| 阶段 | 目标 |
+|------|------|
+| **0. API 配置** | 选择并配置 AI 服务（Gemini / 即梦），首次运行一次即可 |
+| **1. 需求捕获** | 获取参考图、选择背景风格、确定表情数量 |
+| **2. 方案设计** | AI 设计完整 Character DNA（五官/发型/服装/配色/性格） |
+| **3. 确认方案** | 🛑 向用户呈现方案，获得明确确认后方可继续 |
+| **4. 预览迭代** | 生成单张样图，微调 Prompt 直到满意 |
+| **5. 批量生成** | 启用强力锁定模式，一键生成 16/24 张表情 |
+| **6. 宣传素材** | 生成 Banner (750×400, 禁止文字) / Cover / Icon |
+| **7. 标准化交付** | 转换为微信规范尺寸，验收输出 |
 
 ---
 
 ## 🚀 快速开始
 
-### 1. 安装依赖
+### 1️⃣ 安装依赖
 
 ```bash
 pip install Pillow aiohttp
 ```
 
-### 2. 配置 API
+### 2️⃣ 配置 API
 
 ```bash
 cd scripts
 python3 universal_sticker_generator.py --setup
 ```
 
-或手动创建配置文件 `sticker_workspace/.sticker_config.json`：
-
-```json
-{
-    "default_api": "gemini",
-    "gemini": {
-        "api_key": "your-gemini-api-key"
-    }
-}
-```
-
-### 3. 准备配置文件
-
-创建 `stickers.json`：
+### 3️⃣ 准备角色配置 (`stickers.json`)
 
 ```json
 {
@@ -54,33 +61,23 @@ python3 universal_sticker_generator.py --setup
     "role_name": "墨宝",
     "role_type": "3D泡泡玛特风格可爱婴儿",
     "visual_identity": {
-      "head_features": "round chubby baby face with large sparkling POP MART style eyes",
-      "hair_style": "wearing a gray and white checkered newsboy cap",
-      "clothing": "red turtleneck sweater, gray knitted overalls",
-      "body": "2.5-head-tall chibi proportions",
-      "color_palette": "festive red, warm skin tone, gray, gold"
-    },
-    "personality": {
-      "core_personality": "cute and healing, lively and lovely",
-      "expression_style": "exaggerated"
+      "head_features": "round chubby face with large sparkling eyes",
+      "clothing": "red sweater, gray overalls",
+      "body": "2.5-head-tall chibi proportions"
     },
     "style_positioning": {
       "art_style": "3D POP MART vinyl figure style",
-      "vibe": "fresh and cute, festive and warm"
+      "vibe": "fresh and cute"
     }
   },
   "background_style": "rich",
   "prompts": [
-    {
-      "name": "01_xinnian",
-      "prompt": "hands-together New Year greeting gesture with slight bow, bright joyful smile",
-      "text": "新年快乐"
-    }
+    { "name": "01_hello", "prompt": "waving hello happily", "text": "你好" }
   ]
 }
 ```
 
-### 4. 批量生成
+### 4️⃣ 批量生成
 
 ```bash
 python3 universal_sticker_generator.py \
@@ -89,13 +86,41 @@ python3 universal_sticker_generator.py \
   --output-dir output
 ```
 
-### 5. 标准化处理
+### 5️⃣ 标准化处理
 
 ```bash
 python3 finalize_for_wechat.py \
   --input-dir output \
-  --output-dir output_final
+  --output-dir output_final \
+  --remove-bg  # 贴纸风需要去背，场景风不加此参数
 ```
+
+---
+
+## 🎨 背景风格选项
+
+| 风格 | 效果 | Prompt 关键词 | 后处理 |
+|------|------|---------------|--------|
+| **A. 经典贴纸风** ⭐ | 纯白背景 + 白色描边 | `pure white background, die-cut sticker look` | 需 `--remove-bg` |
+| **B. 丰富场景风** | 带场景背景 | `detailed background scene, full illustration` | 保留背景 |
+| **C. 纯色背景风** | 指定颜色背景 | `simple solid [COLOR] background` | 保留背景 |
+
+---
+
+## 📸 效果展示
+
+<img src="examples/mobao_01_xinnian.png" width="240" alt="新年快乐">
+
+*墨宝马年祝福系列 - 3D 泡泡玛特风格*
+
+---
+
+## 🔧 API 配置
+
+| API | 提供商 | 获取方式 |
+|-----|--------|----------|
+| **Gemini** | Google | [Google AI Studio](https://aistudio.google.com/app/apikey) |
+| **即梦 AI** | 火山引擎 | [火山引擎控制台](https://console.volcengine.com/iam/keymanage/) |
 
 ---
 
@@ -103,98 +128,33 @@ python3 finalize_for_wechat.py \
 
 ```
 Wechat-Sticker-Gen/
-├── SKILL.md                    # 技能主文档
-├── README.md                   # 本文件
-├── references/                 # 参考资料
-│   ├── workflow_guide.md       # 详细执行指南
-│   ├── prompt_templates.md     # Prompt 模板库
-│   ├── platform_specs.md       # 微信规范说明
-│   └── stickers_example.json   # 完整配置示例
-├── scripts/                    # 核心脚本
+├── SKILL.md                 # 技能定义文档
+├── scripts/                 # 核心脚本
 │   ├── universal_sticker_generator.py  # 通用生成器
 │   ├── gemini_image_generator.py       # Gemini 专用
-│   ├── finalize_for_wechat.py          # 微信标准化
-│   └── README.md
-└── assets/                     # 模板资源
+│   └── finalize_for_wechat.py          # 微信标准化
+├── references/              # 参考文档
+│   ├── workflow_guide.md    # 执行指南
+│   ├── prompt_templates.md  # Prompt 模板库
+│   └── platform_specs.md    # 微信规范
+└── examples/                # 示例图片
 ```
 
 ---
 
-## 🎨 使用场景
+## 📖 核心原则
 
-| 场景 | 描述 |
-|------|------|
-| 🧧 节日祝福 | 春节、中秋、圣诞等节日主题表情包 |
-| 🐲 IP形象 | 为品牌/个人打造专属卡通形象表情包 |
-| 👶 真人卡通化 | 将照片转换为可爱卡通风格 |
-| 🐾 宠物表情包 | 为宠物制作专属表情包 |
-| 💼 职场系列 | 打工人、程序员等主题表情 |
-
----
-
-## 📸 效果展示
-
-### 墨宝马年祝福系列
-
-![新年快乐](examples/mobao_01_xinnian.png)
-*3D 泡泡玛特风格，清新可爱*
-
----
-
-## 🔧 API 支持
-
-| API | 提供商 | 特点 | 获取方式 |
-|-----|--------|------|----------|
-| **Gemini** | Google | 高质量图片生成，支持参考图 | [Google AI Studio](https://aistudio.google.com/app/apikey) |
-| **即梦 AI** | 火山引擎 | 国内访问快，支持中文提示词 | [火山引擎控制台](https://console.volcengine.com/iam/keymanage/) |
-
----
-
-## 📖 文档
-
-- [执行指南](references/workflow_guide.md) - 详细的使用教程
-- [Prompt 模板](references/prompt_templates.md) - Character DNA 和风格模板
-- [平台规范](references/platform_specs.md) - 微信表情包规范详解
-
----
-
-## 🛠️ 开发计划
-
-- [x] 多 API 支持
-- [x] Character DNA 系统
-- [x] 批量生成功能
-- [x] 微信标准化处理
-- [ ] Web UI 界面
-- [ ] 更多 AI 模型支持
-- [ ] 自动配文功能
-
----
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 PR！
-
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送分支 (`git push origin feature/AmazingFeature`)
-5. 创建 Pull Request
+1. **Preview First** - 预览满意后再批量生成
+2. **Explicit Design** - 先用文字定清 Character DNA，再动手生成
+3. **Standard Pipeline** - 始终遵循 `生成原图 → 标准化处理` 两阶段流程
+4. **No Text in Banner** - 横幅严禁文字
 
 ---
 
 ## 📄 许可证
 
-本项目采用 [MIT](LICENSE) 许可证。
+[MIT](LICENSE)
 
 ---
 
-## 🙏 致谢
-
-- 感谢 Google Gemini 提供的高质量图片生成能力
-- 感谢字节跳动即梦 AI 提供的国内服务支持
-
----
-
-<p align="center">
-  Made with ❤️ for emoji lovers
-</p>
+<p align="center">Made with ❤️ for emoji lovers</p>
