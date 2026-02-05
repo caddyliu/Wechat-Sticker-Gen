@@ -1,40 +1,107 @@
 # 🎨 Wechat-Sticker-Gen
 
-**专业的微信表情包制作 AI 技能** —— 通过八阶段标准工作流，从需求捕获到批量生成，一站式产出符合微信规范的完整表情包套装。
+**AI 驱动的微信表情包全自动制作技能** —— 只需提供一张参考图，AI 自动完成角色设计、Prompt 生成、批量出图到微信规范适配的全流程。
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## ✨ 核心特性
+---
 
-| 特性 | 说明 |
-|------|------|
-| 🤖 **多 API 支持** | Google Gemini / 即梦 AI (火山引擎) |
-| 🎯 **Character DNA** | 角色基因系统，确保批量生成形象一致 |
-| 🖼️ **三种背景风格** | 经典贴纸风 / 丰富场景风 / 纯色背景风 |
-| 📦 **一键批量生成** | 支持 16/24 张标准套装 + Banner/Cover/Icon |
-| ✅ **微信规范适配** | 自动转换为 240×240 / 750×400 / 50×50 尺寸 |
+## 💡 这个 Skill 能做什么？
+
+**传统流程** 😰
+> 手动分析参考图 → 手写角色描述 → 反复调试 Prompt → 一张张生成 → 手动调整尺寸
+
+**使用本 Skill** 🚀
+> 提供参考图 → AI 自动设计角色 DNA → AI 自动生成全套 Prompt → 一键批量出图 → 自动适配微信规范
 
 ---
 
-## 📅 八阶段标准工作流
+## ✨ 核心亮点
 
-```
-第0阶段 → 第1阶段 → 第2阶段 → 第3阶段 → 第4阶段 → 第5阶段 → 第6阶段 → 第7阶段
-   ↓         ↓         ↓         ↓         ↓         ↓         ↓         ↓
- API配置   需求捕获   方案设计   确认方案   预览迭代   批量生成   宣传素材   标准化交付
-```
-
-| 阶段 | 目标 |
+| 特性 | 说明 |
 |------|------|
-| **0. API 配置** | 选择并配置 AI 服务（Gemini / 即梦），首次运行一次即可 |
-| **1. 需求捕获** | 获取参考图、选择背景风格、确定表情数量 |
-| **2. 方案设计** | AI 设计完整 Character DNA（五官/发型/服装/配色/性格） |
-| **3. 确认方案** | 🛑 向用户呈现方案，获得明确确认后方可继续 |
-| **4. 预览迭代** | 生成单张样图，微调 Prompt 直到满意 |
-| **5. 批量生成** | 启用强力锁定模式，一键生成 16/24 张表情 |
-| **6. 宣传素材** | 生成 Banner (750×400, 禁止文字) / Cover / Icon |
-| **7. 标准化交付** | 转换为微信规范尺寸，验收输出 |
+| 🧠 **AI 自动设计** | 分析参考图，自动生成完整的 Character DNA（五官/服装/配色/性格） |
+| 📝 **Prompt 自动生成** | 根据角色 DNA 自动构建每张表情的专业 Prompt，无需手写 |
+| 🎯 **一致性保证** | 内置强力锁定模式，确保 16/24 张表情角色形象高度一致 |
+| 🖼️ **全套素材** | 自动生成表情包 + Banner + Cover + Icon 完整套装 |
+| ✅ **规范适配** | 自动转换为微信要求的 240×240 / 750×400 / 50×50 尺寸 |
+
+---
+
+## 📅 八阶段自动化工作流
+
+```
+用户输入                     AI 自动处理                      最终输出
+   │                            │                              │
+   ▼                            ▼                              ▼
+┌─────────┐    ┌─────────────────────────────────┐    ┌─────────────┐
+│ 参考图片 │───▶│ AI 分析 → 设计角色 → 生成 Prompt │───▶│ 16张表情包  │
+│ 风格选择 │    │ 预览确认 → 批量生成 → 规范转换   │    │ Banner/Icon │
+│ 表情数量 │    └─────────────────────────────────┘    └─────────────┘
+└─────────┘
+```
+
+| 阶段 | 谁来做 | 做什么 |
+|------|--------|--------|
+| **0. API 配置** | 用户 | 选择 Gemini 或 即梦 AI，配置一次即可 |
+| **1. 需求输入** | 用户 | 提供参考图、选择风格、确定数量 |
+| **2. 角色设计** | 🤖 AI | 自动分析参考图，生成完整 Character DNA |
+| **3. 方案确认** | 用户 | 确认 AI 设计的角色方案 |
+| **4. 预览迭代** | 🤖 AI | 生成样图，用户反馈后 AI 自动调整 |
+| **5. 批量生成** | 🤖 AI | 自动生成全套 Prompt，批量出图 |
+| **6. 宣传素材** | 🤖 AI | 自动生成 Banner/Cover/Icon |
+| **7. 规范转换** | 🤖 AI | 自动适配微信尺寸规范 |
+
+---
+
+## 🎯 AI 自动生成的内容
+
+### Character DNA（角色基因）
+
+AI 会根据参考图自动生成：
+
+```
+📋 基础信息
+├── 角色名称: 墨宝
+└── 角色定位: 3D泡泡玛特风格可爱婴儿
+
+🎨 视觉特征
+├── 头部特征: 圆润婴儿肥脸蛋，超大灵动圆眼，小巧精致鼻子
+├── 发型/帽子: 灰白格子报童帽，黑色柔软胎发
+├── 服装: 红色高领毛衣 + 灰色针织背带裤
+├── 身体比例: 2.5头身Q版比例
+└── 配色方案: 喜庆红、温暖米肤色、灰色、金色点缀
+
+😊 性格设定
+├── 核心性格: 呆萌治愈、活泼可爱
+└── 表达方式: 夸张型，喜怒哀乐写在脸上
+
+🖌️ 风格定位
+├── 画风: 3D 泡泡玛特手办风格
+└── 氛围: 清新可爱、喜庆温馨
+```
+
+### 表情 Prompt（自动生成）
+
+AI 根据角色 DNA + 表情动作自动构建完整 Prompt：
+
+```
+用户只需说: "新年快乐 - 拜年动作"
+
+AI 自动生成完整 Prompt:
+┌────────────────────────────────────────────────────────────┐
+│ 3D POP MART vinyl figure style baby named "Mo Bao",        │
+│ 2.5-head-tall chibi proportions with round soft body,      │
+│ round chubby baby face with large sparkling eyes,          │
+│ wearing gray white checkered newsboy cap,                  │
+│ red turtleneck sweater, gray knitted overalls,             │
+│ IDENTICAL CHARACTER DESIGN,                                │
+│ hands-together New Year greeting gesture with slight bow,  │
+│ bright joyful smile,                                       │
+│ Chinese New Year festive background with red lanterns...   │
+└────────────────────────────────────────────────────────────┘
+```
 
 ---
 
@@ -46,64 +113,51 @@
 pip install Pillow aiohttp
 ```
 
-### 2️⃣ 配置 API
+### 2️⃣ 配置 API（首次）
 
 ```bash
 cd scripts
 python3 universal_sticker_generator.py --setup
 ```
 
-### 3️⃣ 准备角色配置 (`stickers.json`)
+### 3️⃣ 使用方式
 
-```json
-{
-  "character_dna": {
-    "role_name": "墨宝",
-    "role_type": "3D泡泡玛特风格可爱婴儿",
-    "visual_identity": {
-      "head_features": "round chubby face with large sparkling eyes",
-      "clothing": "red sweater, gray overalls",
-      "body": "2.5-head-tall chibi proportions"
-    },
-    "style_positioning": {
-      "art_style": "3D POP MART vinyl figure style",
-      "vibe": "fresh and cute"
-    }
-  },
-  "background_style": "rich",
-  "prompts": [
-    { "name": "01_hello", "prompt": "waving hello happily", "text": "你好" }
-  ]
-}
+**方式 A：交互式（推荐）**
+
+直接与 AI 对话，AI 会引导你完成全部流程：
+```
+用户：请帮我用这张照片制作一套马年祝福表情包，要泡泡玛特风格
+ AI ：好的，我来分析这张图...[自动设计角色]...[生成方案]...请确认
+用户：确认
+ AI ：[自动生成 Prompt] [批量出图] [转换规范] 完成！
 ```
 
-### 4️⃣ 批量生成
+**方式 B：配置文件**
+
+使用 AI 生成的配置文件批量执行：
 
 ```bash
+# 批量生成
 python3 universal_sticker_generator.py \
   --config stickers.json \
   --reference reference.png \
   --output-dir output
-```
 
-### 5️⃣ 标准化处理
-
-```bash
+# 规范转换
 python3 finalize_for_wechat.py \
   --input-dir output \
-  --output-dir output_final \
-  --remove-bg  # 贴纸风需要去背，场景风不加此参数
+  --output-dir output_final
 ```
 
 ---
 
-## 🎨 背景风格选项
+## 🎨 三种背景风格
 
-| 风格 | 效果 | Prompt 关键词 | 后处理 |
-|------|------|---------------|--------|
-| **A. 经典贴纸风** ⭐ | 纯白背景 + 白色描边 | `pure white background, die-cut sticker look` | 需 `--remove-bg` |
-| **B. 丰富场景风** | 带场景背景 | `detailed background scene, full illustration` | 保留背景 |
-| **C. 纯色背景风** | 指定颜色背景 | `simple solid [COLOR] background` | 保留背景 |
+| 风格 | 效果 | 适用场景 |
+|------|------|----------|
+| **A. 经典贴纸风** ⭐ | 纯白背景 + 白色描边 | 日常聊天表情 |
+| **B. 丰富场景风** | 带主题场景背景 | 节日祝福、特定主题 |
+| **C. 纯色背景风** | 指定颜色纯色背景 | 品牌配色、简约风格 |
 
 ---
 
@@ -111,11 +165,11 @@ python3 finalize_for_wechat.py \
 
 <img src="examples/mobao_01_xinnian.png" width="240" alt="新年快乐">
 
-*墨宝马年祝福系列 - 3D 泡泡玛特风格*
+*输入：婴儿照片 + "马年祝福、泡泡玛特风格" → AI 自动完成全部设计和生成*
 
 ---
 
-## 🔧 API 配置
+## 🔧 支持的 AI 服务
 
 | API | 提供商 | 获取方式 |
 |-----|--------|----------|
@@ -128,26 +182,25 @@ python3 finalize_for_wechat.py \
 
 ```
 Wechat-Sticker-Gen/
-├── SKILL.md                 # 技能定义文档
-├── scripts/                 # 核心脚本
+├── SKILL.md                 # AI 技能定义（工作流 + 话术）
+├── scripts/                 # 执行脚本
 │   ├── universal_sticker_generator.py  # 通用生成器
-│   ├── gemini_image_generator.py       # Gemini 专用
-│   └── finalize_for_wechat.py          # 微信标准化
-├── references/              # 参考文档
+│   └── finalize_for_wechat.py          # 规范转换
+├── references/              # AI 参考文档
+│   ├── prompt_templates.md  # Character DNA 模板
 │   ├── workflow_guide.md    # 执行指南
-│   ├── prompt_templates.md  # Prompt 模板库
 │   └── platform_specs.md    # 微信规范
-└── examples/                # 示例图片
+└── examples/                # 示例作品
 ```
 
 ---
 
-## 📖 核心原则
+## 📖 设计理念
 
-1. **Preview First** - 预览满意后再批量生成
-2. **Explicit Design** - 先用文字定清 Character DNA，再动手生成
-3. **Standard Pipeline** - 始终遵循 `生成原图 → 标准化处理` 两阶段流程
-4. **No Text in Banner** - 横幅严禁文字
+1. **用户只需表达意图** - 不需要懂 Prompt 工程，AI 自动处理
+2. **一致性优先** - Character DNA 系统确保批量生成不走样
+3. **确认后再生成** - 方案透明，用户满意后才批量执行
+4. **规范自动适配** - 无需手动调整尺寸，一键符合微信要求
 
 ---
 
