@@ -1,0 +1,125 @@
+{
+  "character_dna": {
+    "role_name": "小摄",
+    "role_type": "可爱的Q版摄影师小女孩",
+    "visual_identity": {
+      "head_features": "round face with large sparkling eyes behind round glasses, small cute nose, expressive mouth",
+      "hair_style": "short brown hair with a playful ahoge on top, side-swept bangs",
+      "clothing": "pastel pink T-shirt with a small camera print, denim shorts with tiny pockets",
+      "props": "mini Q-version camera hanging around the neck as signature prop",
+      "body": "2-head-tall chibi proportions, round soft body shape",
+      "color_palette": "主色: 粉色系 (pastel pink), 辅色: 牛仔蓝 (denim blue), 点缀: 金色 (gold for camera)"
+    },
+    "personality": {
+      "core_personality": "cheerful, curious, slightly clumsy",
+      "traits": "loves taking photos everywhere, often tilts head cutely when confused, jumps excitedly when happy",
+      "expression_style": "exaggerated"
+    },
+    "style_positioning": {
+      "art_style": "Japanese chibi, soft cute kawaii style",
+      "vibe": "energetic and heartwarming",
+      "target": "young women, photography lovers"
+    }
+  },
+  "background_style": "sticker",
+  "reference_mode": "strict",
+  "output_dir": "output",
+  "prompts": [
+    {
+      "name": "01_hello",
+      "prompt": "waving hello happily with bright smile, one hand raised in greeting",
+      "text": "你好"
+    },
+    {
+      "name": "02_happy",
+      "prompt": "jumping with pure joy, arms raised in celebration, eyes closed with big smile",
+      "text": "开心"
+    },
+    {
+      "name": "03_love",
+      "prompt": "making heart shape with both hands, blushing cheeks, loving expression",
+      "text": "爱你"
+    },
+    {
+      "name": "04_sad",
+      "prompt": "looking down with teary eyes, slightly pouting, droplet tears",
+      "text": "难过"
+    },
+    {
+      "name": "05_angry",
+      "prompt": "puffed cheeks with angry expression, small steam puffs above head",
+      "text": "生气"
+    },
+    {
+      "name": "06_surprised",
+      "prompt": "wide open eyes and mouth, hands on cheeks in shock",
+      "text": "惊讶"
+    },
+    {
+      "name": "07_confused",
+      "prompt": "tilting head with question mark above, one finger on chin thinking",
+      "text": "疑惑"
+    },
+    {
+      "name": "08_thumbsup",
+      "prompt": "giving thumbs up with confident smile, winking one eye",
+      "text": "赞"
+    },
+    {
+      "name": "09_tired",
+      "prompt": "droopy eyes, yawning widely, small zzz floating nearby",
+      "text": "困了"
+    },
+    {
+      "name": "10_excited",
+      "prompt": "sparkling eyes, fists pumped up, radiating excitement lines",
+      "text": "冲鸭"
+    },
+    {
+      "name": "11_shy",
+      "prompt": "covering face partially with hands, blushing heavily, peeking through fingers",
+      "text": "害羞"
+    },
+    {
+      "name": "12_eat",
+      "prompt": "holding a cute snack, mouth open ready to bite, drooling slightly",
+      "text": "吃吃"
+    },
+    {
+      "name": "13_work",
+      "prompt": "sitting at tiny desk with laptop, focused expression, typing intensely",
+      "text": "搬砖"
+    },
+    {
+      "name": "14_bye",
+      "prompt": "waving goodbye with slightly sad smile, other hand on heart",
+      "text": "拜拜"
+    },
+    {
+      "name": "15_goodnight",
+      "prompt": "hugging a pillow, sleepy peaceful expression, moon and stars nearby",
+      "text": "晚安"
+    },
+    {
+      "name": "16_fighting",
+      "prompt": "flexing arm muscles, determined expression, motivational pose",
+      "text": "加油"
+    },
+    {
+      "name": "banner",
+      "prompt": "multiple playful poses showing different emotions in a fun collage arrangement",
+      "image_type": "banner",
+      "aspect_ratio": "16:9"
+    },
+    {
+      "name": "cover",
+      "prompt": "signature cheerful pose, waving hello with bright smile",
+      "image_type": "cover"
+    },
+    {
+      "name": "icon",
+      "prompt": "happy smiling face closeup",
+      "image_type": "icon"
+    }
+  ]
+}
